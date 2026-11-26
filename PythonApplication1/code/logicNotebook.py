@@ -23,7 +23,7 @@ class Win(QMainWindow):
         
 
 
-        # self.switch_window = {f"list{i}" : None  for i in range(7)}
+
         self.createMenu()
 
         self.setStyleSheet(themeWhite()) #Style
@@ -38,6 +38,7 @@ class Win(QMainWindow):
         helps = QAction("Помощь", self)
         helps.triggered.connect(self.buttonHelp)
         menuBar.addAction(helps)
+
         #Files / Open
         openAction = QAction("Открыть", self)
         openAction.setShortcut(QKeySequence("Ctrl+O"))
@@ -91,6 +92,7 @@ class Win(QMainWindow):
                  self.input.setText(self.text)
                  #We take the main variable
                  self.path = file_path
+                 self.setWindowTitle(f"BnumsPad - {self.path}")
         except:
             pass        
 
@@ -99,7 +101,7 @@ class Win(QMainWindow):
 
         if not self.path:
             file_path, _ = QFileDialog.getSaveFileName(
-                self, "Сохранить файл", "", "Text Files (*.txt);;All Files (*)" )
+                self, "Сохранить файл", "", "Text Files (*.txt *.md *.ini *.json *.log *.csv *.yaml *.xml);;All Files (*)" )
             if not file_path:
                 return
 
